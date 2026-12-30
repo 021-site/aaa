@@ -1,0 +1,143 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f3efe6;
+  --ink:#141210;
+  --muted:#6f6a5f;
+  --line:rgba(20,18,16,.16);
+  --red:#e8442e;
+  --yellow:#f5b301;
+  --board:#0c1713;
+  --cream:#f3efe6;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100dvh;
+  overflow-x:hidden;
+}
+::selection{background:var(--red);color:#fff}
+#mainPage{min-height:100dvh;display:flex;flex-direction:column}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,5vw,56px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-family:'Lalezar',sans-serif;font-size:30px;letter-spacing:.5px;line-height:1}
+.logo i{font-style:normal;color:var(--red)}
+nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+nav span{cursor:pointer;transition:color .2s}
+nav span:hover{color:var(--ink)}
+.tag{
+  font-size:12px;border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;color:var(--muted);background:rgba(255,255,255,.4);
+}
+@media(max-width:640px){nav span:nth-child(2){display:none}}
+main{
+  flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:clamp(36px,7vh,76px) 20px 10px;
+}
+.kicker{
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;color:var(--muted);letter-spacing:.2px;margin-bottom:22px;
+}
+.kicker::before,.kicker::after{content:"";width:36px;height:1px;background:var(--line)}
+h1{
+  font-family:'Lalezar',sans-serif;font-weight:400;
+  font-size:clamp(52px,11vw,118px);
+  line-height:1.12;margin-bottom:18px;
+}
+h1 em{font-style:normal;color:var(--red);position:relative;white-space:nowrap}
+.lead{color:var(--muted);font-size:clamp(15px,2.4vw,18px);line-height:2;max-width:480px;margin-bottom:34px}
+#stage{
+  position:relative;width:min(680px,100%);height:290px;
+  border:1px solid var(--line);border-radius:26px;
+  background-color:rgba(255,255,255,.35);
+  background-image:radial-gradient(rgba(20,18,16,.13) 1px,transparent 1px);
+  background-size:22px 22px;
+  overflow:hidden;
+  box-shadow:0 24px 50px rgba(20,18,16,.07) inset,0 18px 40px rgba(20,18,16,.05);
+}
+#counter{
+  position:absolute;top:14px;right:16px;z-index:3;
+  font-size:12px;color:var(--muted);
+  background:rgba(243,239,230,.85);border:1px solid var(--line);
+  padding:5px 12px;border-radius:999px;pointer-events:none;
+}
+#btn{
+  position:absolute;z-index:2;left:50%;top:50%;
+  display:flex;align-items:center;gap:10px;
+  font-family:'Vazirmatn',sans-serif;font-size:17px;font-weight:700;
+  background:var(--ink);color:var(--cream);
+  border:none;border-radius:999px;padding:17px 40px;cursor:pointer;
+  box-shadow:0 16px 34px rgba(20,18,16,.28),0 0 0 6px rgba(20,18,16,.06);
+  transition:left .28s cubic-bezier(.34,1.35,.5,1),top .28s cubic-bezier(.34,1.35,.5,1),background .25s,transform .2s;
+  user-select:none;touch-action:none;white-space:nowrap;
+}
+#btn:hover{transform:scale(1.04)}
+#btn .dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+#btn.tired{background:var(--red);animation:tiredPulse 1s infinite}
+@keyframes tiredPulse{0%,100%{box-shadow:0 16px 34px rgba(232,68,46,.35),0 0 0 0 rgba(232,68,46,.45)}50%{box-shadow:0 16px 34px rgba(232,68,46,.35),0 0 0 14px rgba(232,68,46,0)}}
+#btn.shrink{transform:scale(.93)}
+#btn.shrink:hover{transform:scale(.97)}
+#msg{min-height:30px;margin-top:22px;font-size:15px;color:var(--muted);transition:opacity .2s}
+#msg b{color:var(--ink);font-weight:700}
+footer{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:18px clamp(20px,5vw,56px);
+  border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);
+}
+#station[hidden]{display:none}
+#station{
+  min-height:100dvh;background:var(--board);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  padding:28px 18px;
+  background-image:radial-gradient(rgba(243,239,230,.05) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.board{width:min(640px,100%);text-align:center;animation:rise .7s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.board-top{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:13px;color:rgba(243,239,230,.65);margin-bottom:28px;letter-spacing:.3px;
+}
+.live{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:blink 1.2s infinite}
+.train-icon{margin:0 auto 20px;width:74px;height:74px;color:var(--yellow);animation:rise .7s .08s cubic-bezier(.2,.9,.3,1) both}
+.sign{
+  display:inline-block;background:var(--yellow);color:#141210;
+  border-radius:22px;padding:22px 58px 16px;margin-bottom:30px;
+  box-shadow:0 14px 0 rgba(0,0,0,.45),0 30px 60px rgba(0,0,0,.4);
+  transform:rotate(-1.5deg);
+  animation:signIn .7s .14s cubic-bezier(.34,1.4,.5,1) both;
+}
+@keyframes signIn{from{opacity:0;transform:rotate(-1.5deg) scale(.82)}to{opacity:1;transform:rotate(-1.5deg) scale(1)}}
+.sign small{display:block;font-size:11px;letter-spacing:6px;font-weight:700;opacity:.65;margin-bottom:2px}
+.sign h2{font-family:'Lalezar',sans-serif;font-weight:400;font-size:clamp(64px,14vw,104px);line-height:1.05}
+.arrive{font-size:clamp(17px,3vw,21px);line-height:2;color:rgba(243,239,230,.85);margin-bottom:32px}
+.rows{
+  border-top:1px solid rgba(243,239,230,.18);margin:0 auto 36px;max-width:440px;text-align:right;
+}
+.row{
+  display:flex;justify-content:space-between;padding:14px 4px;
+  border-bottom:1px solid rgba(243,239,230,.18);font-size:15px;
+}
+.row span:first-child{color:rgba(243,239,230,.55)}
+.row span:last-child{font-weight:700}
+.row .ok{color:#4ade80}
+#resetBtn{
+  font-family:'Vazirmatn',sans-serif;font-size:15px;font-weight:700;
+  background:transparent;color:var(--cream);
+  border:1px solid rgba(243,239,230,.4);border-radius:999px;
+  padding:13px 36px;cursor:pointer;transition:.22s;
+}
+#resetBtn:hover{background:var(--cream);color:var(--board);border-color:var(--cream)}
+#wipe{
+  position:fixed;inset:0;background:var(--ink);z-index:99;
+  transform:translateY(102%);pointer-events:none;
+  transition:transform .6s cubic-bezier(.76,0,.24,1);
+}
+#wipe.cover{transform:translateY(0)}
+#wipe.leave{transform:translateY(-102%)}

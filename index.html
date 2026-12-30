@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یک دکمه، یک اتفاق</title>
+<meta name="description" content="پشت این دکمه یک اتفاق هست. اگر جرئتش را داری بزنش.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="mainPage">
+  <main>
+    <p class="kicker"> سوپرایز — شماره ۰۱</p>
+    <h1>اگر بزنی،<br><em>اتفاقی</em> می‌افتد.</h1>
+
+    <div id="stage">
+      <div id="counter">تلاش: ۰</div>
+      <button id="btn" type="button"><span class="dot"></span><span id="btnText">کلیک کن</span></button>
+    </div>
+
+    <p id="msg">دکمه همین است. ساده به نظر می‌رسد.</p>
+  </main>
+</div>
+
+<section id="station" hidden>
+  <div class="board">
+    <div class="board-top"><span class="live"></span> تابلوی خروجی &nbsp;·&nbsp; سکو ۱ &nbsp;·&nbsp; قطار کنجکاوی در حال حرکت</div>
+
+    <svg class="train-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="12" y="8" width="40" height="34" rx="9"/>
+      <line x1="12" y1="26" x2="52" y2="26"/>
+      <circle cx="24" cy="34" r="2.4" fill="currentColor"/>
+      <circle cx="40" cy="34" r="2.4" fill="currentColor"/>
+      <path d="M18 42 L10 54 M46 42 L54 54 M8 56 H56"/>
+    </svg>
+
+    <div>
+      <div class="sign">
+        <small>STATION</small>
+        <h2>ایستگاه</h2>
+      </div>
+    </div>
+
+    <p class="arrive">رسیدی. همین بود.<br>اتفاق خفن، همین‌جا بود.</p>
+
+    <div class="rows">
+      <div class="row"><span>مبدأ</span><span>کنجکاوی تو</span></div>
+      <div class="row"><span>مقصد</span><span>همین‌جا</span></div>
+      <div class="row"><span>تأخیر</span><span>هیچ‌کدام</span></div>
+      <div class="row"><span>وضعیت</span><span class="ok">رسیده به مقصد</span></div>
+    </div>
+
+    <button id="resetBtn" type="button">از اول</button>
+  </div>
+</section>
+
+<div id="wipe"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
